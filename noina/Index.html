@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงานผลการดำเนินโครงการ ประจำปีงบประมาณ พ.ศ. 2569 - สำนักงานศึกษาธิการจังหวัดฉะเชิงเทรา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS for Excel (.xlsx, .xls, .csv) Import/Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162d59',
+                            900: '#0f2042',
+                            950: '#09142b',
+                        },
+                        gold: {
+                            400: '#e6c253',
+                            500: '#d4af37',
+                            600: '#b59224',
+                        },
+                        eduPurple: {
+                            700: '#6b1d78',
+                            800: '#53125e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* Custom Scrollbar for Table */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Styling */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0.8cm;
+            }
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 10px;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .table-container {
+                overflow: visible !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                padding: 3px 5px !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            tr {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs sm:text-sm font-semibold tracking-wider text-gold-400 uppercase">สำนักงานศึกษาธิการจังหวัดฉะเชิงเทรา</span>
+                    </div>
+                    <h1 id="reportMainTitle" class="text-lg sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+                        รายงานผลการดำเนินโครงการ ประจำปีงบประมาณ พ.ศ. 2569
+                    </h1>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                        <p id="reportSubTitle" class="text-xs sm:text-sm text-slate-300 flex items-center gap-1.5">
+                            <i class="fa-regular fa-calendar-check text-gold-400"></i>
+                            ประจำเดือนสิงหาคม (ข้อมูลการเบิกจ่าย ณ วันที่ 31 สิงหาคม 2569)
+                        </p>
+                        <button onclick="openHeaderModal()" class="admin-only hidden no-print text-xs px-2 py-0.5 rounded bg-navy-800 hover:bg-navy-950 text-gold-400 border border-gold-500/40 transition flex items-center gap-1" title="แก้ไขข้อความเดือน/วันที่รายงาน">
+                            <i class="fa-solid fa-pen-to-square"></i> แก้ไขหัวรายงาน
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons & Admin Lock Toggle -->
+                <div class="flex flex-wrap items-center gap-2 no-print self-end md:self-center">
+                    <!-- Admin Unlock / Lock Button -->
+                    <button id="adminToggleBtn" onclick="handleAdminToggle()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/50 font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        <i id="adminToggleIcon" class="fa-solid fa-lock"></i>
+                        <span id="adminToggleText">ปลดล็อกแก้ไข</span>
+                    </button>
+
+                    <!-- Add Project Button (Admin Only) -->
+                    <button onclick="openProjectModal()" class="admin-only hidden px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>เพิ่มโครงการใหม่</span>
+                    </button>
+
+                    <!-- Print Button (Public) -->
+                    <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>พิมพ์รายงาน</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Fiscal Year, Google Sheet & Excel Management Toolbar -->
+    <div class="bg-white border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Fiscal Year Selector & Status -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <label for="fiscalYearSelect" class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-days text-gold-600"></i>
+                        <span>ปีงบประมาณ:</span>
+                    </label>
+                    <select id="fiscalYearSelect" onchange="switchFiscalYear(this.value)" class="px-3 py-1.5 text-sm font-bold text-navy-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <!-- Rendered dynamically -->
+                    </select>
+                    <button onclick="openYearModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-plus text-gold-400"></i>
+                        <span>เพิ่มปีงบประมาณใหม่</span>
+                    </button>
+                    
+                    <!-- Mode Indicator Badge -->
+                    <span id="modeStatusBadge" class="text-xs text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye text-slate-500"></i> โหมดอ่านอย่างเดียว
+                    </span>
+                </div>
+
+                <!-- Data Tools: Google Sheet, Excel Import/Export, Backup -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Google Sheet Integration Button -->
+                    <button onclick="openGoogleSheetModal()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold transition flex items-center gap-1.5" title="เชื่อมต่อและซิงค์ข้อมูลกับ Google Sheet">
+                        <i class="fa-solid fa-table text-emerald-600"></i>
+                        <span>Google Sheet</span>
+                        <span id="gsConnectedDot" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+                    </button>
+
+                    <!-- Import Excel (Admin Only) -->
+                    <button onclick="openExcelImportModal()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-navy-800 border border-blue-300 text-xs font-semibold transition flex items-center gap-1.5" title="นำเข้าข้อมูลจากไฟล์ Excel (.xlsx, .xls, .csv)">
+                        <i class="fa-solid fa-file-import text-blue-600"></i>
+                        <span>นำเข้า Excel</span>
+                    </button>
+
+                    <!-- Export Excel (Public) -->
+                    <button onclick="exportExcel()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold transition flex items-center gap-1.5" title="ส่งออกตารางเป็นไฟล์ Excel (.xlsx)">
+                        <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                        <span>ส่งออก Excel</span>
+                    </button>
+
+                    <!-- Backup JSON (Admin Only) -->
+                    <button onclick="exportJSON()" class="admin-only hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold transition flex items-center gap-1.5" title="สำรองข้อมูลทุกปีงบประมาณเป็นไฟล์ JSON">
+                        <i class="fa-solid fa-download text-navy-800"></i>
+                        <span>สำรอง JSON</span>
+                    </button>
+
+                    <!-- Reset Default Data (Admin Only) -->
+                    <button onclick="openResetConfirmModal()" class="admin-only hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition flex items-center gap-1" title="คืนค่าข้อมูลเริ่มต้นปี 2569">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- KPI Summary Cards (4 Cards) -->
+        <section aria-label="สรุปผลภาพรวม" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Total Budget (Allocated vs Transferred) -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 border-l-4 border-l-navy-800 print-shadow-none">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">งบประมาณโอนแล้ว</p>
+                        <h2 class="text-2xl font-bold text-navy-900 mt-1"><span id="kpiTotalBudget">0.00</span> <span class="text-sm font-normal text-slate-500">บาท</span></h2>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-navy-800 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-wallet text-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 space-y-1 text-xs">
+                    <div class="flex items-center justify-between text-slate-500">
+                        <span>งบที่ได้รับจัดสรรรวม:</span>
+                        <span id="kpiAllocatedBudget" class="font-semibold text-indigo-700">0.00 บาท</span>
+                    </div>
+                    <div class="flex items-center justify-between text-slate-500">
+                        <span>จำนวนโครงการทั้งหมด:</span>
+                        <span id="kpiTotalProjects" class="font-semibold text-navy-800">0 โครงการ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Disbursed -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 border-l-4 border-l-emerald-600 print-shadow-none">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">ยอดเบิกจ่ายสะสม</p>
+                        <h2 class="text-2xl font-bold text-emerald-700 mt-1"><span id="kpiDisbursed">0.00</span> <span class="text-sm font-normal text-slate-500">บาท</span></h2>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-100">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="text-slate-500">อัตราการเบิกจ่าย (เทียบโอนแล้ว)</span>
+                        <span id="kpiDisbursedPercent" class="font-bold text-emerald-700">ร้อยละ 0.00</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-1.5">
+                        <div id="kpiDisbursedBar" class="bg-emerald-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Remaining -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 border-l-4 border-l-amber-500 print-shadow-none">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">งบประมาณคงเหลือ</p>
+                        <h2 class="text-2xl font-bold text-amber-700 mt-1"><span id="kpiRemaining">0.00</span> <span class="text-sm font-normal text-slate-500">บาท</span></h2>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-coins text-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>คิดเป็นสัดส่วนคงเหลือ</span>
+                    <span id="kpiRemainingPercent" class="font-semibold text-amber-700">ร้อยละ 0.00</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Project Status Breakdown -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 border-l-4 border-l-gold-500 print-shadow-none">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">สถานะการดำเนินงาน</p>
+                        <h2 class="text-2xl font-bold text-slate-800 mt-1"><span id="kpiStatusTotal">0</span> <span class="text-sm font-normal text-slate-500">โครงการ</span></h2>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-yellow-50 text-gold-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-list-check text-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-xs">
+                    <div class="bg-emerald-50 rounded py-1 px-1">
+                        <span id="kpiCompletedCount" class="block font-bold text-emerald-700">0</span>
+                        <span class="text-[11px] text-emerald-800">เสร็จสิ้น</span>
+                    </div>
+                    <div class="bg-blue-50 rounded py-1 px-1">
+                        <span id="kpiInProgressCount" class="block font-bold text-blue-700">0</span>
+                        <span class="text-[11px] text-blue-800">ดำเนินการ</span>
+                    </div>
+                    <div class="bg-rose-50 rounded py-1 px-1">
+                        <span id="kpiNotStartedCount" class="block font-bold text-rose-700">0</span>
+                        <span class="text-[11px] text-rose-800">ยังไม่เริ่ม</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Source Comparison Section -->
+        <section aria-label="เปรียบเทียบตามแหล่งงบประมาณ" class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none">
+            <div class="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
+                <i class="fa-solid fa-chart-bar text-navy-800"></i>
+                <h3 class="text-base font-bold text-navy-900">เปรียบเทียบผลการเบิกจ่ายแยกตามหมวดงบประมาณ</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Category 1: งบสำนักงาน -->
+                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-xs font-semibold bg-navy-800 text-white rounded mb-1">หมวดที่ 1</span>
+                            <h4 id="cat1Title" class="font-bold text-slate-800 text-base">งบสำนักงาน (0 โครงการ)</h4>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500 block">อัตราการเบิกจ่าย</span>
+                            <span id="cat1Percent" class="text-lg font-bold text-amber-600">0.00%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 mb-3">
+                        <div id="cat1Bar" class="bg-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-white p-2.5 rounded border border-slate-200">
+                        <div>
+                            <span class="text-slate-500 block">ได้รับจัดสรร</span>
+                            <span id="cat1Budget" class="font-bold text-indigo-700">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">โอนแล้ว</span>
+                            <span id="cat1Allocated" class="font-bold text-slate-800">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">เบิกจ่ายแล้ว</span>
+                            <span id="cat1Disbursed" class="font-bold text-emerald-700">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">คงเหลือ</span>
+                            <span id="cat1Remaining" class="font-bold text-amber-700">0.00</span>
+                        </div>
+                    </div>
+                    <div id="cat1StatusSummary" class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Category 2: งบ สป. หรือหน่วยงานอื่น -->
+                <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-xs font-semibold bg-gold-600 text-white rounded mb-1">หมวดที่ 2</span>
+                            <h4 id="cat2Title" class="font-bold text-slate-800 text-base">งบ สป. หรือหน่วยงานอื่น (0 โครงการ)</h4>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500 block">อัตราการเบิกจ่าย</span>
+                            <span id="cat2Percent" class="text-lg font-bold text-emerald-700">0.00%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 mb-3">
+                        <div id="cat2Bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-white p-2.5 rounded border border-slate-200">
+                        <div>
+                            <span class="text-slate-500 block">ได้รับจัดสรร</span>
+                            <span id="cat2Budget" class="font-bold text-indigo-700">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">โอนแล้ว</span>
+                            <span id="cat2Allocated" class="font-bold text-slate-800">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">เบิกจ่ายแล้ว</span>
+                            <span id="cat2Disbursed" class="font-bold text-emerald-700">0.00</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">คงเหลือ</span>
+                            <span id="cat2Remaining" class="font-bold text-amber-700">0.00</span>
+                        </div>
+                    </div>
+                    <div id="cat2StatusSummary" class="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section aria-label="ค้นหาและตัวกรองข้อมูล" class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Search Input -->
+                <div class="relative">
+                    <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">ค้นหาโครงการ / ผู้รับผิดชอบ</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="พิมพ์ชื่อโครงการ หรือชื่อผู้รับผิดชอบ..." 
+                            class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition">
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <label for="categoryFilter" class="block text-xs font-semibold text-slate-600 mb-1">หมวดงบประมาณ</label>
+                    <select id="categoryFilter" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                        <option value="all">ทั้งหมดทุกหมวด</option>
+                        <option value="งบสำนักงาน">หมวดที่ 1: งบสำนักงาน</option>
+                        <option value="งบ สป. หรือหน่วยงานอื่น">หมวดที่ 2: งบ สป. หรือหน่วยงานอื่น</option>
+                    </select>
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <label for="statusFilter" class="block text-xs font-semibold text-slate-600 mb-1">สถานะการปฏิบัติงาน</label>
+                    <select id="statusFilter" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                        <option value="all">ทั้งหมดทุกสถานะ</option>
+                        <option value="เสร็จสิ้นแล้ว">เสร็จสิ้นแล้ว</option>
+                        <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                        <option value="ยังไม่ดำเนินการ">ยังไม่ดำเนินการ</option>
+                    </select>
+                </div>
+
+                <!-- Report Submission Filter -->
+                <div>
+                    <label for="reportFilter" class="block text-xs font-semibold text-slate-600 mb-1">การส่งแบบรายงาน (สงป.301 / 302)</label>
+                    <select id="reportFilter" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                        <option value="all">ทั้งหมด</option>
+                        <option value="submitted">ส่งรายงานครบแล้ว (สงป.301 & 302)</option>
+                        <option value="pending">ยังไม่ส่งรายงาน</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Active Filter Summary -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <div class="flex items-center gap-3">
+                    <span id="filterResultText">แสดงข้อมูลทั้งหมด <span class="font-bold text-navy-900">0</span> โครงการ</span>
+                    <button onclick="resetFilters()" class="text-navy-800 hover:underline font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right text-[11px]"></i> รีเซ็ตตัวกรอง
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> เบิกจ่าย 80% - 100%</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> เบิกจ่าย 40% - 79.99%</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> เบิกจ่ายต่ำกว่า 40%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Table Section -->
+        <section aria-label="ตารางรายละเอียดโครงการ" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+            <div class="table-container overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[1220px]">
+                    <thead>
+                        <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                            <th rowspan="2" class="py-3 px-2.5 text-center border-r border-navy-800 w-12">ที่</th>
+                            <th rowspan="2" class="py-3 px-4 border-r border-navy-800 min-w-[260px]">ชื่อโครงการ / ผู้รับผิดชอบ</th>
+                            <th rowspan="2" class="py-3 px-3 text-right border-r border-navy-800 w-28 bg-indigo-950/60">งบที่ได้รับ<br>จัดสรร (บาท)</th>
+                            <th rowspan="2" class="py-3 px-3 text-right border-r border-navy-800 w-28">โอนแล้ว</th>
+                            <th rowspan="2" class="py-3 px-3 text-center border-r border-navy-800 w-36">สถานะการปฏิบัติงาน</th>
+                            <th colspan="3" class="py-2 px-3 text-center border-b border-r border-navy-800 bg-navy-950">ผลการเบิกจ่ายงบประมาณ (บาท)</th>
+                            <th colspan="2" class="py-2 px-2 text-center border-b border-r border-navy-800 bg-navy-950">การรายงานผล</th>
+                            <th rowspan="2" class="admin-col hidden py-3 px-2 text-center w-24 no-print">จัดการ</th>
+                        </tr>
+                        <tr class="bg-navy-800 text-slate-200 text-xs">
+                            <th class="py-2 px-3 text-right border-r border-navy-700 w-28">เบิกจ่าย</th>
+                            <th class="py-2 px-3 text-right border-r border-navy-700 w-28">คงเหลือ</th>
+                            <th class="py-2 px-3 text-center border-r border-navy-700 w-32">ใช้ไปร้อยละ</th>
+                            <th class="py-2 px-2 text-center border-r border-navy-700 w-20">สงป.301</th>
+                            <th class="py-2 px-2 text-center border-r border-navy-700 w-20">สงป.302</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectTableBody" class="divide-y divide-slate-200 text-sm">
+                        <!-- Dynamic Content Rendered by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State when no projects exist in selected year or no search match -->
+            <div id="emptyState" class="hidden py-12 px-4 text-center">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-navy-800 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-folder-plus text-2xl"></i>
+                </div>
+                <h4 id="emptyStateTitle" class="text-base font-bold text-slate-800">ยังไม่มีข้อมูลโครงการในปีงบประมาณนี้</h4>
+                <p id="emptyStateDesc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                    เริ่มต้นบันทึกข้อมูลโครงการของปีงบประมาณนี้ได้ทันที โดยปลดล็อกสิทธิ์ผู้ดูแลระบบแล้วกดปุ่ม "+ เพิ่มโครงการใหม่" หรือนำเข้าจากไฟล์ Excel
+                </p>
+                <div class="mt-4 flex flex-wrap justify-center gap-3">
+                    <button onclick="openProjectModal()" class="admin-only hidden px-4 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-lg hover:bg-emerald-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> เพิ่มโครงการใหม่
+                    </button>
+                    <button id="emptyResetFilterBtn" onclick="resetFilters()" class="hidden px-4 py-2 bg-navy-800 text-white text-sm font-semibold rounded-lg hover:bg-navy-900 transition">
+                        ล้างตัวกรองการค้นหา
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-8 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+            <div>
+                <span class="font-semibold text-navy-900">สำนักงานศึกษาธิการจังหวัดฉะเชิงเทรา</span> • ระบบรายงานผลการดำเนินโครงการและเบิกจ่ายงบประมาณ
+            </div>
+            <div id="footerDateText">
+                ข้อมูล ณ วันที่ 31 สิงหาคม 2569 (ปีงบประมาณ พ.ศ. 2569)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal 0: Admin Password Prompt -->
+    <div id="passwordModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-gold-400"></i>
+                    <span>ยืนยันรหัสผ่านผู้ดูแลระบบ</span>
+                </h3>
+                <button onclick="closePasswordModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="submitAdminPassword(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600">
+                    กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อเปิดใช้งานฟังก์ชันเพิ่ม แก้ไข ลบข้อมูล นำเข้า Excel และตั้งค่า Google Sheet
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="••••••" class="w-full px-3 py-2 text-center text-lg tracking-widest font-bold border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    <p id="passwordErrorMsg" class="hidden text-xs text-rose-600 mt-1.5 font-semibold text-center">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i>รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+                    </p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-unlock text-gold-400"></i> ปลดล็อกสิทธิ์
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 1: Add / Edit Project -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 id="projectModalTitle" class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus text-gold-400"></i>
+                    <span>เพิ่มโครงการใหม่</span>
+                </h3>
+                <button onclick="closeProjectModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="projectForm" onsubmit="saveProject(event)" class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                <input type="hidden" id="editProjectUid">
+                
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">หมวดงบประมาณ <span class="text-rose-600">*</span></label>
+                    <select id="formCategory" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                        <option value="งบสำนักงาน">หมวดที่ 1 : งบสำนักงาน</option>
+                        <option value="งบ สป. หรือหน่วยงานอื่น" selected>หมวดที่ 2 : งบ สป. หรือหน่วยงานอื่น</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อโครงการ <span class="text-rose-600">*</span></label>
+                    <input type="text" id="formName" required placeholder="ระบุชื่อโครงการ..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ผู้รับผิดชอบโครงการ <span class="text-rose-600">*</span></label>
+                    <input type="text" id="formOwner" required placeholder="ระบุชื่อ-นามสกุล ผู้รับผิดชอบ..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-800 mb-1">งบที่ได้รับจัดสรร (บาท)</label>
+                        <input type="number" id="formAllocatedBudget" step="0.01" min="0" value="0" placeholder="0.00" class="w-full px-3 py-2 text-sm border border-indigo-300 bg-indigo-50/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">งบที่ได้รับโอน (บาท) <span class="text-rose-600">*</span></label>
+                        <input type="number" id="formAllocated" step="0.01" min="0" required placeholder="0.00" oninput="calculateModalPreview()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">เบิกจ่ายสะสม (บาท) <span class="text-rose-600">*</span></label>
+                        <input type="number" id="formDisbursed" step="0.01" min="0" required placeholder="0.00" oninput="calculateModalPreview()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    </div>
+                </div>
+
+                <!-- Auto Calculation Preview Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="text-slate-500">งบประมาณคงเหลือ:</span>
+                        <span id="modalPreviewRemaining" class="font-bold text-amber-700 ml-1">0.00 บาท</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500">ใช้ไปร้อยละ:</span>
+                        <span id="modalPreviewPercent" class="font-bold text-emerald-700 ml-1">0.00%</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">สถานะการปฏิบัติงาน <span class="text-rose-600">*</span></label>
+                    <select id="formStatus" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800 bg-white">
+                        <option value="ยังไม่ดำเนินการ">ยังไม่ดำเนินการ</option>
+                        <option value="กำลังดำเนินการ" selected>กำลังดำเนินการ</option>
+                        <option value="เสร็จสิ้นแล้ว">เสร็จสิ้นแล้ว</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">การรายงานผล (แบบ สงป.)</label>
+                    <div class="flex items-center gap-6">
+                        <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="formReport301" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span>ส่งแบบ สงป.301 แล้ว</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="formReport302" class="w-4 h-4 text-navy-800 rounded focus:ring-navy-800">
+                            <span>ส่งแบบ สงป.302 แล้ว</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+                        <span>บันทึกข้อมูลโครงการ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Excel Import Modal -->
+    <div id="excelImportModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                    <span>นำเข้าข้อมูลจากไฟล์ Excel (.xlsx, .xls, .csv)</span>
+                </h3>
+                <button onclick="closeExcelImportModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-2">
+                    <p class="font-bold text-navy-900"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>คำแนะนำการเตรียมไฟล์ Excel:</p>
+                    <p>คอลัมน์ในไฟล์ควรประกอบด้วย: <span class="font-semibold">หมวดงบประมาณ, ชื่อโครงการ, ผู้รับผิดชอบ, งบที่ได้รับจัดสรร, โอนแล้ว, สถานะการปฏิบัติงาน, เบิกจ่าย, สงป.301, สงป.302</span></p>
+                    <button type="button" onclick="downloadExcelTemplate()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-navy-800 font-semibold hover:bg-blue-100 transition shadow-sm">
+                        <i class="fa-solid fa-download text-emerald-600"></i> ดาวน์โหลดไฟล์ตัวอย่าง (Excel Template)
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">รูปแบบการนำเข้าข้อมูล (ปีงบประมาณ พ.ศ. <span id="importTargetYearLabel">2569</span>):</label>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <label class="flex items-center gap-2 p-2.5 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="importMode" value="append" checked class="text-navy-800">
+                            <div>
+                                <span class="font-bold block text-slate-800">เพิ่มต่อท้ายข้อมูลเดิม</span>
+                                <span class="text-slate-500 text-[11px]">เก็บโครงการเดิมไว้และเพิ่มรายการใหม่</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="importMode" value="replace" class="text-rose-600">
+                            <div>
+                                <span class="font-bold block text-rose-700">เขียนทับข้อมูลทั้งปี</span>
+                                <span class="text-slate-500 text-[11px]">ลบรายการเดิมของปีนี้แล้วแทนที่</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">เลือกไฟล์ Excel / CSV <span class="text-rose-600">*</span></label>
+                    <input type="file" id="excelFileInput" accept=".xlsx, .xls, .csv" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-navy-800 file:text-white hover:file:bg-navy-900 border border-slate-300 rounded-lg p-1.5 cursor-pointer">
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeExcelImportModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">ยกเลิก</button>
+                    <button type="button" onclick="processExcelImport()" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-import"></i> นำเข้าข้อมูลทันที
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Google Sheet Integration Modal -->
+    <div id="googleSheetModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-2xl overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-table text-emerald-400"></i>
+                    <span>เชื่อมต่อฐานข้อมูล Google Sheet</span>
+                </h3>
+                <button onclick="closeGoogleSheetModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="gsWebAppUrlInput" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        <button type="button" onclick="saveGoogleSheetUrl()" class="admin-only hidden px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold shrink-0">
+                            บันทึก URL
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">
+                        * ทุกคนสามารถกด <strong>"ดึงข้อมูลล่าสุดจาก Google Sheet"</strong> ได้ ส่วนการบันทึกขึ้น Google Sheet จะทำได้เมื่อปลดล็อกผู้ดูแลระบบแล้ว
+                    </p>
+                </div>
+
+                <!-- Sync Actions -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="pullFromGoogleSheet()" id="gsPullBtn" class="px-4 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy-900 border border-blue-300 text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-down text-blue-600 text-base"></i>
+                        <span>ดึงข้อมูลล่าสุดจาก Google Sheet</span>
+                    </button>
+                    <button type="button" onclick="pushToGoogleSheet()" id="gsPushBtn" class="admin-only hidden px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-600 text-base"></i>
+                        <span>ส่งข้อมูลปัจจุบันขึ้น Google Sheet</span>
+                    </button>
+                </div>
+
+                <!-- Setup Instructions & Code Snippet (Admin Only) -->
+                <div class="admin-only hidden border-t border-slate-200 pt-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-navy-900"><i class="fa-solid fa-code text-gold-600 mr-1"></i>โค้ด Google Apps Script สำหรับวางใน Google Sheet (Extensions > Apps Script)</span>
+                        <button type="button" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold border border-slate-300">
+                            <i class="fa-regular fa-copy mr-1"></i>คัดลอกโค้ด
+                        </button>
+                    </div>
+                    <textarea id="appsScriptSnippet" readonly rows="8" class="w-full p-3 text-[11px] font-mono bg-slate-900 text-emerald-300 rounded-lg focus:outline-none">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("DB") || ss.insertSheet("DB");
+  var raw = sheet.getRange("A1").getValue();
+  if (!raw) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "empty" })).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput(raw).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("DB") || ss.insertSheet("DB");
+  var body = e.postData.contents;
+  sheet.getRange("A1").setValue(body);
+  
+  // อัปเดตตารางอ่านง่ายในชีต "รายงานโครงการ"
+  try {
+    var data = JSON.parse(body);
+    var yr = data.currentYear;
+    var projects = data.years[yr].projects || [];
+    var reportSheet = ss.getSheetByName("รายงานโครงการ") || ss.insertSheet("รายงานโครงการ");
+    reportSheet.clear();
+    reportSheet.appendRow(["ลำดับ", "ปีงบประมาณ", "หมวดงบประมาณ", "ชื่อโครงการ", "ผู้รับผิดชอบ", "งบที่ได้รับจัดสรร", "โอนแล้ว", "สถานะการปฏิบัติงาน", "เบิกจ่าย", "คงเหลือ", "สงป.301", "สงป.302"]);
+    projects.forEach(function(p, i) {
+      var alloc = Number(p.allocated) || 0;
+      var disb = Number(p.disbursed) || 0;
+      reportSheet.appendRow([i+1, yr, p.category, p.name, p.owner, Number(p.allocatedBudget)||0, alloc, p.status, disb, Math.max(0, alloc-disb), p.report301 ? "ส่งแล้ว" : "-", p.report302 ? "ส่งแล้ว" : "-"]);
+    });
+  } catch (err) {}
+  
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                    <p class="text-[11px] text-slate-500">
+                        วิธีตั้งค่า: สร้าง Google Sheet ใหม่ &rarr; เมนู <strong>ส่วนขยาย (Extensions) &gt; Apps Script</strong> &rarr; วางโค้ดด้านบน &rarr; กด <strong>ทำให้ใช้งานได้ (Deploy) &gt; รายการใหม่ (New deployment)</strong> &rarr; เลือกประเภท <strong>เว็บแอป (Web app)</strong> &rarr; ตั้งค่าผู้มีสิทธิ์เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> &rarr; คัดลอก URL มาวางด้านบน
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Add New Fiscal Year -->
+    <div id="yearModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-plus text-gold-400"></i>
+                    <span>เพิ่มปีงบประมาณใหม่</span>
+                </h3>
+                <button onclick="closeYearModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="addNewFiscalYear(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ปีงบประมาณ (พ.ศ.) <span class="text-rose-600">*</span></label>
+                    <input type="number" id="newYearInput" min="2560" max="2650" required placeholder="เช่น 2571" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ข้อความหัวรายงาน (เดือน / วันที่ข้อมูล)</label>
+                    <input type="text" id="newYearSubTitle" required placeholder="ประจำเดือนตุลาคม (ข้อมูลการเบิกจ่าย ณ วันที่ 31 ตุลาคม 2570)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeYearModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold">สร้างปีงบประมาณ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: Edit Report Header (Month / Date) -->
+    <div id="headerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-gold-400"></i>
+                    <span>แก้ไขรายละเอียดหัวรายงาน</span>
+                </h3>
+                <button onclick="closeHeaderModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveHeaderText(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ประจำเดือน / ข้อมูล ณ วันที่ <span class="text-rose-600">*</span></label>
+                    <input type="text" id="editSubTitleInput" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    <p class="text-[11px] text-slate-500 mt-1">ตัวอย่าง: ประจำเดือนกันยายน (ข้อมูลการเบิกจ่าย ณ วันที่ 30 กันยายน 2569)</p>
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeHeaderModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold">บันทึกข้อความ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 6: Custom Confirmation Dialog (Delete / Reset) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden p-6 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h4 id="confirmTitle" class="text-base font-bold text-slate-800">ยืนยันการดำเนินการ</h4>
+            <p id="confirmMessage" class="text-sm text-slate-600 mt-1">คุณต้องการลบข้อมูลนี้ใช่หรือไม่?</p>
+            <div class="mt-5 flex justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">ยกเลิก</button>
+                <button id="confirmActionBtn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border-l-4 border-gold-400 flex items-center gap-3 text-sm no-print">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMessage">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+    </div>
+
+    <!-- JavaScript Data & Application Logic -->
+    <script>
+        const STORAGE_KEY = "chachoengsao_edu_projects_v3";
+        const GS_URL_KEY = "chachoengsao_edu_gs_url";
+        const ADMIN_PASSCODE = "212224";
+
+        // Admin Session State (Default: Locked / Read-Only)
+        let isAdminUnlocked = sessionStorage.getItem("edu_admin_unlocked") === "true";
+
+        // Default Dataset for FY 2569 (All 45 Projects with allocatedBudget = 0) & Empty FY 2570
+        function getDefaultDatabase() {
+            const fy2569Projects = [
+                // หมวดที่ 1: งบสำนักงาน (4 โครงการ)
+                { uid: "2569-1-1", category: "งบสำนักงาน", name: "ส่งเสริม สนับสนุน และประสานงานทุนการศึกษา", owner: "นางสาวนพรัตน์ เชื้อวงค์", allocatedBudget: 0, allocated: 20560.00, status: "กำลังดำเนินการ", disbursed: 17000.00, report301: false, report302: false },
+                { uid: "2569-1-2", category: "งบสำนักงาน", name: "ส่งเสริมพัฒนาศักยภาพความประพฤตินักเรียนและนักศึกษา", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 16450.00, status: "เสร็จสิ้นแล้ว", disbursed: 16450.00, report301: true, report302: true },
+                { uid: "2569-1-3", category: "งบสำนักงาน", name: "เตรียมความพร้อมเผชิญเหตุการณ์สภาวะวิกฤตภายในองค์กร ฯ", owner: "นางวนิดา แสงศรี", allocatedBudget: 0, allocated: 11480.00, status: "ยังไม่ดำเนินการ", disbursed: 0.00, report301: false, report302: false },
+                { uid: "2569-1-4", category: "งบสำนักงาน", name: "พัฒนาระบบรายงานข้อมูลสารสนเทศด้านการศึกษาจังหวัดฉะเชิงเทรา", owner: "นางสาวศิริญญา น้อยใจดี", allocatedBudget: 0, allocated: 20000.00, status: "กำลังดำเนินการ", disbursed: 770.00, report301: true, report302: true },
+
+                // หมวดที่ 2: งบ สป. หรือหน่วยงานอื่น (41 โครงการ)
+                { uid: "2569-2-1", category: "งบ สป. หรือหน่วยงานอื่น", name: "ตรวจติดตามโรงเรียนเอกชนในระบบและโรงเรียนนอกระบบ", owner: "นางลาวัลย์ เทพเสนา", allocatedBudget: 0, allocated: 34600.00, status: "กำลังดำเนินการ", disbursed: 6360.00, report301: true, report302: true },
+                { uid: "2569-2-2", category: "งบ สป. หรือหน่วยงานอื่น", name: "สนับสนุนคณะทำงานจังหวัดเพื่อพัฒนากลไกขับเคลื่อนการแก้ไขปัญหาเด็ก TZD", owner: "น.ส.กันตวรรณ เมืองทอง", allocatedBudget: 0, allocated: 300000.00, status: "กำลังดำเนินการ", disbursed: 300000.00, report301: false, report302: false },
+                { uid: "2569-2-3", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนการยกระดับคุณภาพการศึกษาและประสิทธิภาพการศึกษาโดยผ่านกลไกฯ", owner: "นางเวทิกา บูลย์ประมุข", allocatedBudget: 0, allocated: 112977.00, status: "กำลังดำเนินการ", disbursed: 2945.00, report301: false, report302: false },
+                { uid: "2569-2-4", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมและพัฒนาระบบการประกันคุณภาพการจัดการศึกษา", owner: "นางสาววิริยาภรณ์ เฉิดฉันท์พิพัฒน์", allocatedBudget: 0, allocated: 11200.00, status: "กำลังดำเนินการ", disbursed: 4030.00, report301: false, report302: false },
+                { uid: "2569-2-5", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมและพัฒนาระบบการประกันคุณภาพการศึกษาโรงเรียนเอกชน", owner: "นางสาวเยาวธิดา เสี้ยวเส็ง", allocatedBudget: 0, allocated: 14760.00, status: "เสร็จสิ้นแล้ว", disbursed: 14760.00, report301: true, report302: true },
+                { uid: "2569-2-6", category: "งบ สป. หรือหน่วยงานอื่น", name: "จัดทำแผนพัฒนาการศึกษาจังหวัด", owner: "นางจิรวดี อย่าลืมญาติ", allocatedBudget: 0, allocated: 132000.00, status: "กำลังดำเนินการ", disbursed: 104014.00, report301: false, report302: false },
+                { uid: "2569-2-7", category: "งบ สป. หรือหน่วยงานอื่น", name: "เสริมสร้างเครือข่ายเพื่อกำหนดทิศทางและขับเคลื่อนนโยบายด้านการศึกษาเอกชน", owner: "นางลาวัลย์ เทพเสนา", allocatedBudget: 0, allocated: 19000.00, status: "เสร็จสิ้นแล้ว", disbursed: 19000.00, report301: true, report302: true },
+                { uid: "2569-2-8", category: "งบ สป. หรือหน่วยงานอื่น", name: "พัฒนาทักษะครูผู้สอนยุคใหม่ที่ตอบสนองความต้องการของประเทศ", owner: "นางสาวรัตนา เสาเวียง", allocatedBudget: 0, allocated: 60000.00, status: "เสร็จสิ้นแล้ว", disbursed: 60000.00, report301: true, report302: true },
+                { uid: "2569-2-9", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมและพัฒนาการจัดการเรียนรู้สำหรับเด็กปฐมวัย (สช.)", owner: "นางสาวศุภิสรา เสือทอง", allocatedBudget: 0, allocated: 43400.00, status: "เสร็จสิ้นแล้ว", disbursed: 43400.00, report301: true, report302: true },
+                { uid: "2569-2-10", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมการเรียนรู้ให้ผู้เรียนเป็นคนดี มีวินัย", owner: "นางลาวัลย์ เทพเสนา", allocatedBudget: 0, allocated: 10000.00, status: "เสร็จสิ้นแล้ว", disbursed: 10000.00, report301: true, report302: true },
+                { uid: "2569-2-11", category: "งบ สป. หรือหน่วยงานอื่น", name: "สวนพฤกษศาสตร์โรงเรียนในสมเด็จพระเทพฯ", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 70000.00, status: "เสร็จสิ้นแล้ว", disbursed: 63700.00, report301: true, report302: true },
+                { uid: "2569-2-12", category: "งบ สป. หรือหน่วยงานอื่น", name: "จัดงานวันคล้ายวันสถาปนายุวกาชาดไทย ประจำปี 2569", owner: "นางสาวจารุวรรณ ขันทะวิเศษ", allocatedBudget: 0, allocated: 20000.00, status: "เสร็จสิ้นแล้ว", disbursed: 20000.00, report301: true, report302: true },
+                { uid: "2569-2-13", category: "งบ สป. หรือหน่วยงานอื่น", name: "Innovation For Thai Education (IFTE) นวัตกรรมการศึกษาเพื่อพัฒนาการศึกษา", owner: "นางสาวเยาวธิดา เสี้ยวเส็ง", allocatedBudget: 0, allocated: 190000.00, status: "กำลังดำเนินการ", disbursed: 172215.00, report301: false, report302: false },
+                { uid: "2569-2-14", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนการพัฒนาการจัดการศึกษาปฐมวัยในระดับพื้นที่", owner: "นางสาวศุภิสรา เสือทอง", allocatedBudget: 0, allocated: 105000.00, status: "กำลังดำเนินการ", disbursed: 80080.00, report301: false, report302: false },
+                { uid: "2569-2-15", category: "งบ สป. หรือหน่วยงานอื่น", name: "สร้างและส่งเสริมความเป็นพลเมืองดีตามรอยพระยุคลบาทฯ", owner: "น.ส.กันตวรรณ เมืองทอง", allocatedBudget: 0, allocated: 145000.00, status: "กำลังดำเนินการ", disbursed: 128713.00, report301: false, report302: false },
+                { uid: "2569-2-16", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนการบริหารจัดการศึกษาในระดับภาคและกลุ่มจังหวัด", owner: "นางสาวเยาวธิดา เสี้ยวเส็ง", allocatedBudget: 0, allocated: 100000.00, status: "กำลังดำเนินการ", disbursed: 74695.00, report301: false, report302: false },
+                { uid: "2569-2-17", category: "งบ สป. หรือหน่วยงานอื่น", name: "เสริมสร้างความเข้มแข็ง 1 อำเภอ 1 สถานศึกษาคุณภาพ", owner: "นางสาวเยาวธิดา เสี้ยวเส็ง", allocatedBudget: 0, allocated: 39000.00, status: "กำลังดำเนินการ", disbursed: 29716.00, report301: false, report302: false },
+                { uid: "2569-2-18", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนข้อเสนอการบริหารงานเชิงพื้นที่แบบบูรณาการ", owner: "นางสาวชยากานต์ เปี่ยมถาวรพจน์", allocatedBudget: 0, allocated: 130000.00, status: "กำลังดำเนินการ", disbursed: 105355.00, report301: false, report302: false },
+                { uid: "2569-2-19", category: "งบ สป. หรือหน่วยงานอื่น", name: "ตรวจ ติดตาม ประเมินผลการดำเนินงานตามนโยบาย", owner: "นางเวทิกา บูลย์ประมุข", allocatedBudget: 0, allocated: 90000.00, status: "กำลังดำเนินการ", disbursed: 88015.00, report301: false, report302: false },
+                { uid: "2569-2-20", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนการดำเนินงาน Thailand Zero Dropout", owner: "น.ส.กันตวรรณ เมืองทอง", allocatedBudget: 0, allocated: 115000.00, status: "กำลังดำเนินการ", disbursed: 106150.00, report301: false, report302: false },
+                { uid: "2569-2-21", category: "งบ สป. หรือหน่วยงานอื่น", name: "จัดงานฉลองวันเด็กแห่งชาติจังหวัดฉะเชิงเทรา ประจำปี 2569", owner: "นางสาวนพรัตน์ เชื้อวงค์", allocatedBudget: 0, allocated: 30000.00, status: "เสร็จสิ้นแล้ว", disbursed: 30000.00, report301: true, report302: true },
+                { uid: "2569-2-22", category: "งบ สป. หรือหน่วยงานอื่น", name: "ติดตามความก้าวหน้าการบรรลุเป้าหมายการพัฒนาที่ยั่งยืน", owner: "นางอนัญญา พวงพุก", allocatedBudget: 0, allocated: 116500.00, status: "กำลังดำเนินการ", disbursed: 82175.00, report301: false, report302: false },
+                { uid: "2569-2-23", category: "งบ สป. หรือหน่วยงานอื่น", name: "การประกวดทักษะลูกเสือ เนตรนารี \"Scout Skill Challenge\" ระดับจังหวัด", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 18000.00, status: "เสร็จสิ้นแล้ว", disbursed: 18000.00, report301: true, report302: true },
+                { uid: "2569-2-24", category: "งบ สป. หรือหน่วยงานอื่น", name: "นิเทศ ติดตาม ประเมินผล และรายงานผลการดำเนินการนิเทศ ติดตาม กิจกรรมลูกเสือ", owner: "นางสาวจารุวรรณ ขันทะวิเศษ", allocatedBudget: 0, allocated: 20000.00, status: "กำลังดำเนินการ", disbursed: 19550.00, report301: false, report302: false },
+                { uid: "2569-2-25", category: "งบ สป. หรือหน่วยงานอื่น", name: "จิตอาสา กระทรวงศึกษาธิการ (ทะเล)", owner: "นางเวทิกา บูลย์ประมุข", allocatedBudget: 0, allocated: 22000.00, status: "กำลังดำเนินการ", disbursed: 22000.00, report301: false, report302: false },
+                { uid: "2569-2-26", category: "งบ สป. หรือหน่วยงานอื่น", name: "ขับเคลื่อนงานด้านสถานศึกษาพอเพียงตามหลักปรัชญาของเศรษฐกิจพอเพียงฯ", owner: "นางสาวศุภิสรา เสือทอง", allocatedBudget: 0, allocated: 11000.00, status: "กำลังดำเนินการ", disbursed: 7240.00, report301: false, report302: false },
+                { uid: "2569-2-27", category: "งบ สป. หรือหน่วยงานอื่น", name: "พัฒนาสมรรถนะครูและบุคลากรทางการศึกษา โดยความร่วมมือของภาคีเครือข่าย", owner: "นางสาวชยากานต์ เปี่ยมถาวรพจน์", allocatedBudget: 0, allocated: 159370.00, status: "กำลังดำเนินการ", disbursed: 132870.00, report301: false, report302: false },
+                { uid: "2569-2-28", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมการเรียนรู้ที่บูรณาการทักษะด้านการอ่าน คณิตศาสตร์ และวิทยาศาสตร์", owner: "นางสาวชยากานต์ เปี่ยมถาวรพจน์", allocatedBudget: 0, allocated: 46200.00, status: "กำลังดำเนินการ", disbursed: 33450.00, report301: false, report302: false },
+                { uid: "2569-2-29", category: "งบ สป. หรือหน่วยงานอื่น", name: "ทดสอบทางการศึกษาระดับชาติขั้นพื้นฐาน (O-NET) 2568", owner: "นางสาวชยากานต์ เปี่ยมถาวรพจน์", allocatedBudget: 0, allocated: 308658.00, status: "เสร็จสิ้นแล้ว", disbursed: 308658.00, report301: true, report302: true },
+                { uid: "2569-2-30", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมและพัฒนาการจัดการศึกษาปฐมวัยใน จ.ฉะเชิงเทรา (สภาการศึกษา)", owner: "นางสาวศุภิสรา เสือทอง", allocatedBudget: 0, allocated: 70000.00, status: "กำลังดำเนินการ", disbursed: 57550.00, report301: false, report302: false },
+                { uid: "2569-2-31", category: "งบ สป. หรือหน่วยงานอื่น", name: "รณรงค์สัปดาห์ประชาธิปไตยในสถานศึกษา", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 10000.00, status: "เสร็จสิ้นแล้ว", disbursed: 10000.00, report301: true, report302: true },
+                { uid: "2569-2-32", category: "งบ สป. หรือหน่วยงานอื่น", name: "ส่งเสริมพัฒนาและขับเคลื่อนคุณธรรม จริยธรรม กระทรวงศึกษาธิการ", owner: "นายภาคภูมิ เหลืองอ่อน", allocatedBudget: 0, allocated: 25000.00, status: "เสร็จสิ้นแล้ว", disbursed: 25000.00, report301: false, report302: false },
+                { uid: "2569-2-33", category: "งบ สป. หรือหน่วยงานอื่น", name: "สร้างภูมิคุ้มกันและป้องกันยาเสพติดและบุหรี่ไฟฟ้า", owner: "นางสาวนพรัตน์ เชื้อวงค์", allocatedBudget: 0, allocated: 10000.00, status: "กำลังดำเนินการ", disbursed: 10000.00, report301: false, report302: false },
+                { uid: "2569-2-34", category: "งบ สป. หรือหน่วยงานอื่น", name: "จัดงานวันคล้ายวันสถาปนากระทรวงศึกษาธิการ ครบรอบ 134 ปี", owner: "นางวนิดา แสงศรี", allocatedBudget: 0, allocated: 20000.00, status: "เสร็จสิ้นแล้ว", disbursed: 20000.00, report301: true, report302: true },
+                { uid: "2569-2-35", category: "งบ สป. หรือหน่วยงานอื่น", name: "ยกย่องผู้มีผลงานดีเด่นต่อการพัฒนากิจกรรมลูกเสือ", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 6800.00, status: "เสร็จสิ้นแล้ว", disbursed: 6800.00, report301: true, report302: true },
+                { uid: "2569-2-36", category: "งบ สป. หรือหน่วยงานอื่น", name: "พัฒนาการส่งเสริมศักยภาพการตรวจ ติดตามความประพฤติ นักเรียนและนักศึกษา", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 26000.00, status: "กำลังดำเนินการ", disbursed: 11040.00, report301: false, report302: false },
+                { uid: "2569-2-37", category: "งบ สป. หรือหน่วยงานอื่น", name: "จิตอาสาตามรอยพระยุคลบาท ด้วยปรัชญาของเศรษฐกิจพอเพียง", owner: "นางสาวจารุวรรณ ขันทะวิเศษ", allocatedBudget: 0, allocated: 12900.00, status: "เสร็จสิ้นแล้ว", disbursed: 12900.00, report301: true, report302: true },
+                { uid: "2569-2-38", category: "งบ สป. หรือหน่วยงานอื่น", name: "เสริมสร้างมาตรฐานด้านความโปร่งใสในการใช้จ่ายเงินอุดหนุนของโรงเรียนเอกชน", owner: "นางลาวัลย์ เทพเสนา", allocatedBudget: 0, allocated: 7200.00, status: "เสร็จสิ้นแล้ว", disbursed: 7200.00, report301: true, report302: true },
+                { uid: "2569-2-39", category: "งบ สป. หรือหน่วยงานอื่น", name: "เสริมสร้างความรู้และวินัยจราจรเพื่อความปลอดภัยทางถนน สำหรับผู้บริหาร ฯ", owner: "นายพุฒิพงศ์ แสงหอย", allocatedBudget: 0, allocated: 48668.00, status: "เสร็จสิ้นแล้ว", disbursed: 48668.00, report301: true, report302: true },
+                { uid: "2569-2-40", category: "งบ สป. หรือหน่วยงานอื่น", name: "สร้างการรับรู้และสร้างความตระหนักในการใช้รถใช้ถนนฯ", owner: "นายพุฒิพงศ์ แสงหอย", allocatedBudget: 0, allocated: 260120.00, status: "เสร็จสิ้นแล้ว", disbursed: 260120.00, report301: true, report302: true },
+                { uid: "2569-2-41", category: "งบ สป. หรือหน่วยงานอื่น", name: "ฝึกอบรมเจ้าหน้าที่และผู้บังคับบัญชายุวกาชาด หลักสูตรครูผู้สอนกิจกรรมยุวกาชาด", owner: "นางสาวพรธิภา เฉลิมสุขศรี", allocatedBudget: 0, allocated: 50000.00, status: "เสร็จสิ้นแล้ว", disbursed: 50000.00, report301: true, report302: true }
+            ];
+
+            return {
+                currentYear: "2569",
+                years: {
+                    "2569": {
+                        subTitle: "ประจำเดือนสิงหาคม (ข้อมูลการเบิกจ่าย ณ วันที่ 31 สิงหาคม 2569)",
+                        projects: fy2569Projects
+                    },
+                    "2570": {
+                        subTitle: "ประจำเดือนตุลาคม (ข้อมูลการเบิกจ่าย ณ วันที่ 31 ตุลาคม 2569)",
+                        projects: []
+                    }
+                }
+            };
+        }
+
+        // Application State
+        let appData = loadDatabase();
+
+        function loadDatabase() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.years && parsed.currentYear) {
+                        // Ensure every project has allocatedBudget field
+                        Object.keys(parsed.years).forEach(yr => {
+                            parsed.years[yr].projects.forEach(p => {
+                                if (typeof p.allocatedBudget === "undefined") {
+                                    p.allocatedBudget = 0;
+                                }
+                            });
+                        });
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.error("Failed to load from localStorage:", e);
+            }
+            return getDefaultDatabase();
+        }
+
+        function saveDatabase(showNotification = false, msg = "บันทึกข้อมูลเรียบร้อยแล้ว") {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                if (showNotification) {
+                    showToast(msg);
+                }
+            } catch (e) {
+                console.error("Failed to save:", e);
+                showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูล", true);
+            }
+        }
+
+        // ==========================================
+        // ADMIN AUTHENTICATION & ACCESS CONTROL
+        // ==========================================
+        function applyAdminPermissionsUI() {
+            const adminElements = document.querySelectorAll('.admin-only');
+            const adminCols = document.querySelectorAll('.admin-col');
+            const toggleBtn = document.getElementById('adminToggleBtn');
+            const toggleIcon = document.getElementById('adminToggleIcon');
+            const toggleText = document.getElementById('adminToggleText');
+            const modeBadge = document.getElementById('modeStatusBadge');
+
+            if (isAdminUnlocked) {
+                adminElements.forEach(el => el.classList.remove('hidden'));
+                adminCols.forEach(el => el.classList.remove('hidden'));
+                
+                toggleBtn.className = "px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-400/50 font-semibold text-sm shadow-sm transition flex items-center gap-2";
+                toggleIcon.className = "fa-solid fa-unlock";
+                toggleText.textContent = "ล็อกสิทธิ์แก้ไข";
+
+                modeBadge.className = "text-xs text-emerald-800 bg-emerald-50 border border-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1.5 font-semibold";
+                modeBadge.innerHTML = `<i class="fa-solid fa-shield-check text-emerald-600"></i> โหมดผู้ดูแลระบบ (แก้ไขได้)`;
+            } else {
+                adminElements.forEach(el => el.classList.add('hidden'));
+                adminCols.forEach(el => el.classList.add('hidden'));
+
+                toggleBtn.className = "px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/50 font-semibold text-sm shadow-sm transition flex items-center gap-2";
+                toggleIcon.className = "fa-solid fa-lock";
+                toggleText.textContent = "ปลดล็อกแก้ไข";
+
+                modeBadge.className = "text-xs text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-full flex items-center gap-1.5";
+                modeBadge.innerHTML = `<i class="fa-solid fa-eye text-slate-500"></i> โหมดอ่านอย่างเดียว`;
+            }
+        }
+
+        function handleAdminToggle() {
+            if (isAdminUnlocked) {
+                isAdminUnlocked = false;
+                sessionStorage.removeItem("edu_admin_unlocked");
+                applyAdminPermissionsUI();
+                renderTable();
+                showToast("ล็อกระบบเป็นโหมดอ่านอย่างเดียวแล้ว");
+            } else {
+                document.getElementById('adminPasswordInput').value = "";
+                document.getElementById('passwordErrorMsg').classList.add('hidden');
+                document.getElementById('passwordModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            }
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.add('hidden');
+        }
+
+        function submitAdminPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPasswordInput').value.trim();
+            if (input === ADMIN_PASSCODE) {
+                isAdminUnlocked = true;
+                sessionStorage.setItem("edu_admin_unlocked", "true");
+                closePasswordModal();
+                applyAdminPermissionsUI();
+                renderTable();
+                showToast("ปลดล็อกสิทธิ์ผู้ดูแลระบบสำเร็จ สามารถแก้ไขข้อมูลได้แล้ว");
+            } else {
+                document.getElementById('passwordErrorMsg').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').select();
+            }
+        }
+
+        function requireAdmin() {
+            if (!isAdminUnlocked) {
+                showToast("กรุณาปลดล็อกรหัสผ่านผู้ดูแลระบบก่อนทำรายการ", true);
+                handleAdminToggle();
+                return false;
+            }
+            return true;
+        }
+
+        // Toast Helper
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            const msgEl = document.getElementById('toastMessage');
+            
+            msgEl.textContent = message;
+            icon.className = isError 
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-lg" 
+                : "fa-solid fa-circle-check text-emerald-400 text-lg";
+            
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Utility: Format Currency
+        function formatCurrency(num) {
+            if (num === 0) return "-";
+            return num.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatCurrencyStrict(num) {
+            return (Number(num) || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Utility: Status Badge
+        function getStatusBadge(status) {
+            switch (status) {
+                case "เสร็จสิ้นแล้ว":
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> เสร็จสิ้นแล้ว
+                            </span>`;
+                case "กำลังดำเนินการ":
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+                                <i class="fa-solid fa-spinner text-blue-600"></i> กำลังดำเนินการ
+                            </span>`;
+                case "ยังไม่ดำเนินการ":
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                                <i class="fa-solid fa-clock text-rose-600"></i> ยังไม่ดำเนินการ
+                            </span>`;
+                default:
+                    return status;
+            }
+        }
+
+        function getProgressColor(percent) {
+            if (percent >= 80) return "bg-emerald-600";
+            if (percent >= 40) return "bg-amber-500";
+            return "bg-rose-500";
+        }
+
+        function getPercentTextColor(percent) {
+            if (percent >= 80) return "text-emerald-700";
+            if (percent >= 40) return "text-amber-700";
+            return "text-rose-700";
+        }
+
+        // Fiscal Year Management
+        function renderYearDropdown() {
+            const select = document.getElementById('fiscalYearSelect');
+            const yearKeys = Object.keys(appData.years).sort((a, b) => Number(a) - Number(b));
+            select.innerHTML = yearKeys.map(y => {
+                const count = appData.years[y].projects.length;
+                return `<option value="${y}" ${y === appData.currentYear ? 'selected' : ''}>ปีงบประมาณ พ.ศ. ${y} (${count} โครงการ)</option>`;
+            }).join('');
+        }
+
+        function switchFiscalYear(year) {
+            if (!appData.years[year]) return;
+            appData.currentYear = year;
+            saveDatabase(false);
+            resetFilters();
+            updateDashboard();
+        }
+
+        function openYearModal() {
+            if (!requireAdmin()) return;
+            const yearKeys = Object.keys(appData.years).map(Number);
+            const nextYear = yearKeys.length > 0 ? Math.max(...yearKeys) + 1 : 2571;
+            document.getElementById('newYearInput').value = nextYear;
+            document.getElementById('newYearSubTitle').value = `ประจำเดือนตุลาคม (ข้อมูลการเบิกจ่าย ณ วันที่ 31 ตุลาคม ${nextYear - 1})`;
+            document.getElementById('yearModal').classList.remove('hidden');
+        }
+
+        function closeYearModal() {
+            document.getElementById('yearModal').classList.add('hidden');
+        }
+
+        function addNewFiscalYear(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const yr = document.getElementById('newYearInput').value.trim();
+            const sub = document.getElementById('newYearSubTitle').value.trim();
+            if (!yr) return;
+
+            if (!appData.years[yr]) {
+                appData.years[yr] = {
+                    subTitle: sub || `ประจำปีงบประมาณ พ.ศ. ${yr}`,
+                    projects: []
+                };
+            }
+            appData.currentYear = yr;
+            saveDatabase(true, `เพิ่มปีงบประมาณ พ.ศ. ${yr} เรียบร้อยแล้ว`);
+            closeYearModal();
+            resetFilters();
+            updateDashboard();
+        }
+
+        // Header Text Management
+        function openHeaderModal() {
+            if (!requireAdmin()) return;
+            const currentYearObj = appData.years[appData.currentYear];
+            document.getElementById('editSubTitleInput').value = currentYearObj.subTitle;
+            document.getElementById('headerModal').classList.remove('hidden');
+        }
+
+        function closeHeaderModal() {
+            document.getElementById('headerModal').classList.add('hidden');
+        }
+
+        function saveHeaderText(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const newSub = document.getElementById('editSubTitleInput').value.trim();
+            if (newSub) {
+                appData.years[appData.currentYear].subTitle = newSub;
+                saveDatabase(true, "อัปเดตหัวรายงานเรียบร้อยแล้ว");
+                updateDashboard();
+            }
+            closeHeaderModal();
+        }
+
+        // Update KPIs & Category Summaries for Current Year
+        function updateSummaryCards(projects) {
+            let totalAllocatedBudget = 0;
+            let totalAllocated = 0, totalDisbursed = 0;
+            let completed = 0, inProgress = 0, notStarted = 0;
+
+            let cat1 = { count: 0, budget: 0, allocated: 0, disbursed: 0, completed: 0, inProgress: 0, notStarted: 0 };
+            let cat2 = { count: 0, budget: 0, allocated: 0, disbursed: 0, completed: 0, inProgress: 0, notStarted: 0 };
+
+            projects.forEach(p => {
+                const budg = Number(p.allocatedBudget) || 0;
+                const alloc = Number(p.allocated) || 0;
+                const disb = Number(p.disbursed) || 0;
+                
+                totalAllocatedBudget += budg;
+                totalAllocated += alloc;
+                totalDisbursed += disb;
+
+                if (p.status === "เสร็จสิ้นแล้ว") completed++;
+                else if (p.status === "กำลังดำเนินการ") inProgress++;
+                else notStarted++;
+
+                const targetCat = p.category === "งบสำนักงาน" ? cat1 : cat2;
+                targetCat.count++;
+                targetCat.budget += budg;
+                targetCat.allocated += alloc;
+                targetCat.disbursed += disb;
+                if (p.status === "เสร็จสิ้นแล้ว") targetCat.completed++;
+                else if (p.status === "กำลังดำเนินการ") targetCat.inProgress++;
+                else targetCat.notStarted++;
+            });
+
+            const totalRemaining = Math.max(0, totalAllocated - totalDisbursed);
+            const disbursedPct = totalAllocated > 0 ? (totalDisbursed / totalAllocated) * 100 : 0;
+            const remainingPct = totalAllocated > 0 ? (totalRemaining / totalAllocated) * 100 : 0;
+
+            // Top KPIs
+            document.getElementById('kpiTotalBudget').textContent = formatCurrencyStrict(totalAllocated);
+            document.getElementById('kpiAllocatedBudget').textContent = `${formatCurrencyStrict(totalAllocatedBudget)} บาท`;
+            document.getElementById('kpiTotalProjects').textContent = `${projects.length} โครงการ`;
+            document.getElementById('kpiDisbursed').textContent = formatCurrencyStrict(totalDisbursed);
+            document.getElementById('kpiDisbursedPercent').textContent = `ร้อยละ ${disbursedPct.toFixed(2)}`;
+            document.getElementById('kpiDisbursedBar').style.width = `${Math.min(100, disbursedPct)}%`;
+
+            document.getElementById('kpiRemaining').textContent = formatCurrencyStrict(totalRemaining);
+            document.getElementById('kpiRemainingPercent').textContent = `ร้อยละ ${remainingPct.toFixed(2)}`;
+
+            document.getElementById('kpiStatusTotal').textContent = projects.length;
+            document.getElementById('kpiCompletedCount').textContent = completed;
+            document.getElementById('kpiInProgressCount').textContent = inProgress;
+            document.getElementById('kpiNotStartedCount').textContent = notStarted;
+
+            // Category 1 Card
+            const cat1Remaining = Math.max(0, cat1.allocated - cat1.disbursed);
+            const cat1Pct = cat1.allocated > 0 ? (cat1.disbursed / cat1.allocated) * 100 : 0;
+            document.getElementById('cat1Title').textContent = `งบสำนักงาน (${cat1.count} โครงการ)`;
+            document.getElementById('cat1Percent').textContent = `${cat1Pct.toFixed(2)}%`;
+            document.getElementById('cat1Bar').style.width = `${Math.min(100, cat1Pct)}%`;
+            document.getElementById('cat1Budget').textContent = formatCurrencyStrict(cat1.budget);
+            document.getElementById('cat1Allocated').textContent = formatCurrencyStrict(cat1.allocated);
+            document.getElementById('cat1Disbursed').textContent = formatCurrencyStrict(cat1.disbursed);
+            document.getElementById('cat1Remaining').textContent = formatCurrencyStrict(cat1Remaining);
+            document.getElementById('cat1StatusSummary').innerHTML = `
+                <span>สถานะงาน:</span>
+                <span class="text-emerald-700 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>เสร็จสิ้น ${cat1.completed}</span>
+                <span class="text-blue-700 font-medium"><i class="fa-solid fa-spinner mr-1"></i>กำลังดำเนินการ ${cat1.inProgress}</span>
+                <span class="text-rose-700 font-medium"><i class="fa-solid fa-clock mr-1"></i>ยังไม่ดำเนินการ ${cat1.notStarted}</span>
+            `;
+
+            // Category 2 Card
+            const cat2Remaining = Math.max(0, cat2.allocated - cat2.disbursed);
+            const cat2Pct = cat2.allocated > 0 ? (cat2.disbursed / cat2.allocated) * 100 : 0;
+            document.getElementById('cat2Title').textContent = `งบ สป. หรือหน่วยงานอื่น (${cat2.count} โครงการ)`;
+            document.getElementById('cat2Percent').textContent = `${cat2Pct.toFixed(2)}%`;
+            document.getElementById('cat2Bar').style.width = `${Math.min(100, cat2Pct)}%`;
+            document.getElementById('cat2Budget').textContent = formatCurrencyStrict(cat2.budget);
+            document.getElementById('cat2Allocated').textContent = formatCurrencyStrict(cat2.allocated);
+            document.getElementById('cat2Disbursed').textContent = formatCurrencyStrict(cat2.disbursed);
+            document.getElementById('cat2Remaining').textContent = formatCurrencyStrict(cat2Remaining);
+            document.getElementById('cat2StatusSummary').innerHTML = `
+                <span>สถานะงาน:</span>
+                <span class="text-emerald-700 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>เสร็จสิ้น ${cat2.completed}</span>
+                <span class="text-blue-700 font-medium"><i class="fa-solid fa-spinner mr-1"></i>กำลังดำเนินการ ${cat2.inProgress}</span>
+                <span class="text-rose-700 font-medium"><i class="fa-solid fa-clock mr-1"></i>ยังไม่ดำเนินการ ${cat2.notStarted}</span>
+            `;
+        }
+
+        // Render Full Dashboard & Table
+        function updateDashboard() {
+            const yearKey = appData.currentYear;
+            const yearData = appData.years[yearKey];
+
+            // Update Headers
+            document.getElementById('reportMainTitle').textContent = `รายงานผลการดำเนินโครงการ ประจำปีงบประมาณ พ.ศ. ${yearKey}`;
+            document.getElementById('reportSubTitle').innerHTML = `<i class="fa-regular fa-calendar-check text-gold-400"></i> ${yearData.subTitle}`;
+            document.getElementById('footerDateText').textContent = `${yearData.subTitle} (ปีงบประมาณ พ.ศ. ${yearKey})`;
+
+            // Check Google Sheet URL indicator
+            const gsUrl = localStorage.getItem(GS_URL_KEY);
+            const gsDot = document.getElementById('gsConnectedDot');
+            if (gsUrl) {
+                gsDot.classList.remove('hidden');
+            } else {
+                gsDot.classList.add('hidden');
+            }
+
+            renderYearDropdown();
+            updateSummaryCards(yearData.projects);
+            applyAdminPermissionsUI();
+            renderTable();
+        }
+
+        function renderTable() {
+            const yearKey = appData.currentYear;
+            const allProjects = appData.years[yearKey].projects;
+
+            const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+            const categoryVal = document.getElementById('categoryFilter').value;
+            const statusVal = document.getElementById('statusFilter').value;
+            const reportVal = document.getElementById('reportFilter').value;
+
+            const filtered = allProjects.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || 
+                                    item.owner.toLowerCase().includes(searchQuery);
+                const matchCategory = categoryVal === 'all' || item.category === categoryVal;
+                const matchStatus = statusVal === 'all' || item.status === statusVal;
+                
+                let matchReport = true;
+                if (reportVal === 'submitted') {
+                    matchReport = item.report301 && item.report302;
+                } else if (reportVal === 'pending') {
+                    matchReport = !item.report301 || !item.report302;
+                }
+
+                return matchSearch && matchCategory && matchStatus && matchReport;
+            });
+
+            const tbody = document.getElementById('projectTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            const emptyResetBtn = document.getElementById('emptyResetFilterBtn');
+            const resultText = document.getElementById('filterResultText');
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                if (allProjects.length === 0) {
+                    emptyTitle.textContent = `ยังไม่มีข้อมูลโครงการในปีงบประมาณ พ.ศ. ${yearKey}`;
+                    emptyDesc.textContent = `เริ่มต้นบันทึกข้อมูลโครงการของปีงบประมาณ พ.ศ. ${yearKey} ได้ทันที โดยปลดล็อกสิทธิ์ผู้ดูแลระบบแล้วกด "+ เพิ่มโครงการใหม่" หรือนำเข้าจาก Excel`;
+                    emptyResetBtn.classList.add('hidden');
+                    resultText.innerHTML = `ปีงบประมาณ พ.ศ. ${yearKey} ยังไม่มีข้อมูลโครงการ`;
+                } else {
+                    emptyTitle.textContent = `ไม่พบข้อมูลโครงการที่ตรงกับเงื่อนไขการค้นหา`;
+                    emptyDesc.textContent = `กรุณาลองเปลี่ยนคำค้นหา หรือกดปุ่มล้างตัวกรองเพื่อดูข้อมูลทั้งหมด`;
+                    emptyResetBtn.classList.remove('hidden');
+                    resultText.innerHTML = `พบข้อมูล <span class="font-bold text-rose-600">0</span> โครงการ`;
+                }
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+                resultText.innerHTML = `แสดงข้อมูล <span class="font-bold text-navy-900">${filtered.length}</span> โครงการ (จากทั้งหมด ${allProjects.length} โครงการ)`;
+            }
+
+            // Group by Category
+            const categories = ["งบสำนักงาน", "งบ สป. หรือหน่วยงานอื่น"];
+            let grandBudget = 0, grandAllocated = 0, grandDisbursed = 0, grandRemaining = 0;
+            let grandCompleted = 0, grandInProgress = 0, grandNotStarted = 0;
+            const totalColspan = isAdminUnlocked ? 11 : 10;
+
+            categories.forEach((cat, catIdx) => {
+                const catItems = filtered.filter(p => p.category === cat);
+                if (catItems.length === 0) return;
+
+                let catBudget = 0, catAllocated = 0, catDisbursed = 0, catRemaining = 0;
+
+                const catTitle = catIdx === 0 
+                    ? "หมวดที่ 1 : งบสำนักงาน" 
+                    : "หมวดที่ 2 : งบ สป. หรือหน่วยงานอื่น";
+
+                tbody.innerHTML += `
+                    <tr class="bg-slate-100 border-y-2 border-slate-300">
+                        <td colspan="${totalColspan}" class="py-2.5 px-4 font-bold text-navy-900 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fa-solid fa-folder-tree text-gold-600 mr-2"></i>${catTitle}</span>
+                                <span class="text-xs font-normal text-slate-600">จำนวน ${catItems.length} โครงการ</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+                catItems.forEach((item, idx) => {
+                    const budg = Number(item.allocatedBudget) || 0;
+                    const alloc = Number(item.allocated) || 0;
+                    const disb = Number(item.disbursed) || 0;
+                    const rem = Math.max(0, alloc - disb);
+                    const pct = alloc > 0 ? (disb / alloc) * 100 : 0;
+
+                    catBudget += budg;
+                    catAllocated += alloc;
+                    catDisbursed += disb;
+                    catRemaining += rem;
+
+                    grandBudget += budg;
+                    grandAllocated += alloc;
+                    grandDisbursed += disb;
+                    grandRemaining += rem;
+
+                    if (item.status === "เสร็จสิ้นแล้ว") grandCompleted++;
+                    else if (item.status === "กำลังดำเนินการ") grandInProgress++;
+                    else grandNotStarted++;
+
+                    const progressColor = getProgressColor(pct);
+                    const percentTextColor = getPercentTextColor(pct);
+
+                    const icon301 = item.report301 
+                        ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700" title="ส่งแล้ว"><i class="fa-solid fa-check text-xs"></i></span>`
+                        : `<span class="text-slate-300">-</span>`;
+
+                    const icon302 = item.report302 
+                        ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700" title="ส่งแล้ว"><i class="fa-solid fa-check text-xs"></i></span>`
+                        : `<span class="text-slate-300">-</span>`;
+
+                    const adminActionCell = isAdminUnlocked ? `
+                        <td class="py-3 px-2 text-center whitespace-nowrap no-print">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="openProjectModal('${item.uid}')" class="p-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-navy-800 transition" title="แก้ไข / อัปเดตยอดเบิกจ่าย">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeleteProject('${item.uid}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="ลบโครงการ">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </td>` : '';
+
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-blue-50/40 transition-colors">
+                            <td class="py-3 px-2.5 text-center font-medium text-slate-500 border-r border-slate-100">${idx + 1}</td>
+                            <td class="py-3 px-4 border-r border-slate-100">
+                                <div class="font-semibold text-slate-800 leading-snug">${item.name}</div>
+                                <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-user text-slate-400"></i>
+                                    <span>ผู้รับผิดชอบ : <span class="text-slate-700 font-medium">${item.owner}</span></span>
+                                </div>
+                            </td>
+                            <td class="py-3 px-3 text-right font-medium text-indigo-800 bg-indigo-50/20 border-r border-slate-100 whitespace-nowrap">
+                                ${formatCurrencyStrict(budg)}
+                            </td>
+                            <td class="py-3 px-3 text-right font-semibold text-slate-800 border-r border-slate-100 whitespace-nowrap">
+                                ${formatCurrencyStrict(alloc)}
+                            </td>
+                            <td class="py-3 px-3 text-center border-r border-slate-100 whitespace-nowrap">
+                                ${getStatusBadge(item.status)}
+                            </td>
+                            <td class="py-3 px-3 text-right font-semibold text-emerald-700 border-r border-slate-100 whitespace-nowrap">
+                                ${formatCurrency(disb)}
+                            </td>
+                            <td class="py-3 px-3 text-right font-medium text-amber-700 border-r border-slate-100 whitespace-nowrap">
+                                ${formatCurrency(rem)}
+                            </td>
+                            <td class="py-3 px-3 border-r border-slate-100">
+                                <div class="flex flex-col items-center">
+                                    <span class="text-xs font-bold ${percentTextColor} mb-1">${pct.toFixed(2)}%</span>
+                                    <div class="w-20 bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                                        <div class="${progressColor} h-1.5 rounded-full" style="width: ${Math.min(100, pct)}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3 px-2 text-center border-r border-slate-100">
+                                ${icon301}
+                            </td>
+                            <td class="py-3 px-2 text-center border-r border-slate-100">
+                                ${icon302}
+                            </td>
+                            ${adminActionCell}
+                        </tr>
+                    `;
+                });
+
+                // Category Subtotal Row
+                const catPercent = catAllocated > 0 ? ((catDisbursed / catAllocated) * 100).toFixed(2) : "0.00";
+                const adminEmptyTd = isAdminUnlocked ? `<td class="py-2.5 px-2 no-print"></td>` : '';
+                tbody.innerHTML += `
+                    <tr class="bg-slate-50 font-bold text-slate-800 border-t border-slate-300 text-xs sm:text-sm">
+                        <td colspan="2" class="py-2.5 px-4 text-right border-r border-slate-200 text-navy-900">
+                            รวม${cat} (${catItems.length} โครงการ)
+                        </td>
+                        <td class="py-2.5 px-3 text-right border-r border-slate-200 text-indigo-800">
+                            ${formatCurrencyStrict(catBudget)}
+                        </td>
+                        <td class="py-2.5 px-3 text-right border-r border-slate-200 text-navy-900">
+                            ${formatCurrencyStrict(catAllocated)}
+                        </td>
+                        <td class="py-2.5 px-3 text-center border-r border-slate-200 text-xs text-slate-500 font-normal">
+                            -
+                        </td>
+                        <td class="py-2.5 px-3 text-right border-r border-slate-200 text-emerald-700">
+                            ${formatCurrencyStrict(catDisbursed)}
+                        </td>
+                        <td class="py-2.5 px-3 text-right border-r border-slate-200 text-amber-700">
+                            ${formatCurrencyStrict(catRemaining)}
+                        </td>
+                        <td class="py-2.5 px-3 text-center border-r border-slate-200 text-navy-900">
+                            ${catPercent}%
+                        </td>
+                        <td colspan="2" class="py-2.5 px-2 text-center border-r border-slate-200 text-slate-400 font-normal">
+                            -
+                        </td>
+                        ${adminEmptyTd}
+                    </tr>
+                `;
+            });
+
+            // Grand Total Row
+            const grandPercent = grandAllocated > 0 ? ((grandDisbursed / grandAllocated) * 100).toFixed(2) : "0.00";
+            const adminGrandEmptyTd = isAdminUnlocked ? `<td class="py-3.5 px-2 no-print"></td>` : '';
+            tbody.innerHTML += `
+                <tr class="bg-navy-900 text-white font-bold text-sm border-t-2 border-gold-500">
+                    <td colspan="2" class="py-3.5 px-4 text-right border-r border-navy-800">
+                        รวมทั้งสิ้น (${filtered.length} โครงการ)
+                    </td>
+                    <td class="py-3.5 px-3 text-right border-r border-navy-800 text-indigo-300">
+                        ${formatCurrencyStrict(grandBudget)}
+                    </td>
+                    <td class="py-3.5 px-3 text-right border-r border-navy-800 text-gold-400">
+                        ${formatCurrencyStrict(grandAllocated)}
+                    </td>
+                    <td class="py-3.5 px-3 text-center border-r border-navy-800 text-xs font-normal text-slate-200">
+                        เสร็จสิ้น ${grandCompleted} | ดำเนินการ ${grandInProgress} | ยังไม่เริ่ม ${grandNotStarted}
+                    </td>
+                    <td class="py-3.5 px-3 text-right border-r border-navy-800 text-emerald-300">
+                        ${formatCurrencyStrict(grandDisbursed)}
+                    </td>
+                    <td class="py-3.5 px-3 text-right border-r border-navy-800 text-amber-300">
+                        ${formatCurrencyStrict(grandRemaining)}
+                    </td>
+                    <td class="py-3.5 px-3 text-center border-r border-navy-800 text-gold-400">
+                        ${grandPercent}%
+                    </td>
+                    <td colspan="2" class="py-3.5 px-2 text-center border-r border-navy-800 text-slate-400 font-normal">
+                        -
+                    </td>
+                    ${adminGrandEmptyTd}
+                </tr>
+            `;
+        }
+
+        // ==========================================
+        // ADD / EDIT PROJECT MODAL
+        // ==========================================
+        function openProjectModal(uid = null) {
+            if (!requireAdmin()) return;
+            const modal = document.getElementById('projectModal');
+            const titleEl = document.getElementById('projectModalTitle');
+            const form = document.getElementById('projectForm');
+            form.reset();
+
+            if (uid) {
+                const project = appData.years[appData.currentYear].projects.find(p => p.uid === uid);
+                if (!project) return;
+                titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-gold-400"></i> <span>แก้ไข / อัปเดตข้อมูลโครงการ</span>`;
+                document.getElementById('editProjectUid').value = project.uid;
+                document.getElementById('formCategory').value = project.category;
+                document.getElementById('formName').value = project.name;
+                document.getElementById('formOwner').value = project.owner;
+                document.getElementById('formAllocatedBudget').value = project.allocatedBudget || 0;
+                document.getElementById('formAllocated').value = project.allocated;
+                document.getElementById('formDisbursed').value = project.disbursed;
+                document.getElementById('formStatus').value = project.status;
+                document.getElementById('formReport301').checked = !!project.report301;
+                document.getElementById('formReport302').checked = !!project.report302;
+            } else {
+                titleEl.innerHTML = `<i class="fa-solid fa-folder-plus text-gold-400"></i> <span>เพิ่มโครงการใหม่ (ปีงบประมาณ พ.ศ. ${appData.currentYear})</span>`;
+                document.getElementById('editProjectUid').value = "";
+                document.getElementById('formAllocatedBudget').value = "0";
+                document.getElementById('formAllocated').value = "";
+                document.getElementById('formDisbursed').value = "0";
+            }
+
+            calculateModalPreview();
+            modal.classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        function calculateModalPreview() {
+            const alloc = parseFloat(document.getElementById('formAllocated').value) || 0;
+            const disb = parseFloat(document.getElementById('formDisbursed').value) || 0;
+            const rem = Math.max(0, alloc - disb);
+            const pct = alloc > 0 ? (disb / alloc) * 100 : 0;
+
+            document.getElementById('modalPreviewRemaining').textContent = `${formatCurrencyStrict(rem)} บาท`;
+            document.getElementById('modalPreviewPercent').textContent = `${pct.toFixed(2)}%`;
+        }
+
+        function saveProject(e) {
+            e.preventDefault();
+            if (!requireAdmin()) return;
+            const uid = document.getElementById('editProjectUid').value;
+            const category = document.getElementById('formCategory').value;
+            const name = document.getElementById('formName').value.trim();
+            const owner = document.getElementById('formOwner').value.trim();
+            const allocatedBudget = parseFloat(document.getElementById('formAllocatedBudget').value) || 0;
+            const allocated = parseFloat(document.getElementById('formAllocated').value) || 0;
+            const disbursed = parseFloat(document.getElementById('formDisbursed').value) || 0;
+            const status = document.getElementById('formStatus').value;
+            const report301 = document.getElementById('formReport301').checked;
+            const report302 = document.getElementById('formReport302').checked;
+
+            const projects = appData.years[appData.currentYear].projects;
+
+            if (uid) {
+                const idx = projects.findIndex(p => p.uid === uid);
+                if (idx !== -1) {
+                    projects[idx] = { uid, category, name, owner, allocatedBudget, allocated, status, disbursed, report301, report302 };
+                }
+                saveDatabase(true, "อัปเดตข้อมูลโครงการเรียบร้อยแล้ว");
+            } else {
+                const newUid = `${appData.currentYear}-${Date.now()}`;
+                projects.push({ uid: newUid, category, name, owner, allocatedBudget, allocated, status, disbursed, report301, report302 });
+                saveDatabase(true, "เพิ่มโครงการใหม่เรียบร้อยแล้ว");
+            }
+
+            closeProjectModal();
+            updateDashboard();
+        }
+
+        // ==========================================
+        // EXCEL IMPORT & EXPORT (SheetJS)
+        // ==========================================
+        function openExcelImportModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('importTargetYearLabel').textContent = appData.currentYear;
+            document.getElementById('excelFileInput').value = "";
+            document.getElementById('excelImportModal').classList.remove('hidden');
+        }
+
+        function closeExcelImportModal() {
+            document.getElementById('excelImportModal').classList.add('hidden');
+        }
+
+        function downloadExcelTemplate() {
+            const wsData = [
+                ["หมวดงบประมาณ", "ชื่อโครงการ", "ผู้รับผิดชอบ", "งบที่ได้รับจัดสรร", "โอนแล้ว", "สถานะการปฏิบัติงาน", "เบิกจ่าย", "สงป.301", "สงป.302"],
+                ["งบสำนักงาน", "ตัวอย่างโครงการที่ 1", "นางสาวตัวอย่าง ใจดี", 0, 50000, "กำลังดำเนินการ", 25000, "ส่งแล้ว", "-"],
+                ["งบ สป. หรือหน่วยงานอื่น", "ตัวอย่างโครงการที่ 2", "นายทดสอบ ระบบงาน", 100000, 100000, "เสร็จสิ้นแล้ว", 100000, "ส่งแล้ว", "ส่งแล้ว"]
+            ];
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(wsData);
+            ws['!cols'] = [{wch:25}, {wch:40}, {wch:25}, {wch:18}, {wch:15}, {wch:18}, {wch:15}, {wch:10}, {wch:10}];
+            XLSX.utils.book_append_sheet(wb, ws, "Template");
+            XLSX.writeFile(wb, `ตัวอย่างไฟล์นำเข้าโครงการ_ศธจ_ฉะเชิงเทรา.xlsx`);
+            showToast("ดาวน์โหลดไฟล์ตัวอย่าง Excel เรียบร้อยแล้ว");
+        }
+
+        function parseExcelNumber(val) {
+            if (typeof val === 'number') return val;
+            if (!val || val === '-') return 0;
+            const cleaned = String(val).replace(/,/g, '').trim();
+            return parseFloat(cleaned) || 0;
+        }
+
+        function parseExcelBoolean(val) {
+            if (typeof val === 'boolean') return val;
+            if (!val) return false;
+            const s = String(val).trim().toLowerCase();
+            return s === 'ส่งแล้ว' || s === 'true' || s === 'yes' || s === '1' || s === '✓' || s === '✔';
+        }
+
+        function normalizeCategory(val) {
+            const s = String(val || '').trim();
+            if (s.includes('สำนักงาน')) return 'งบสำนักงาน';
+            return 'งบ สป. หรือหน่วยงานอื่น';
+        }
+
+        function normalizeStatus(val) {
+            const s = String(val || '').trim();
+            if (s.includes('เสร็จ')) return 'เสร็จสิ้นแล้ว';
+            if (s.includes('ยังไม่')) return 'ยังไม่ดำเนินการ';
+            return 'กำลังดำเนินการ';
+        }
+
+        function processExcelImport() {
+            if (!requireAdmin()) return;
+            const fileInput = document.getElementById('excelFileInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                showToast("กรุณาเลือกไฟล์ Excel ก่อนนำเข้า", true);
+                return;
+            }
+
+            const mode = document.querySelector('input[name="importMode"]:checked').value;
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const rows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                    if (!rows || rows.length === 0) {
+                        showToast("ไม่พบข้อมูลแถวในไฟล์ Excel", true);
+                        return;
+                    }
+
+                    const importedProjects = [];
+                    rows.forEach((row, index) => {
+                        // Support flexible Thai/English column headers
+                        const name = row["ชื่อโครงการ"] || row["โครงการ"] || row["name"] || row["Project"];
+                        if (!name || String(name).trim() === "" || String(name).startsWith("รวม")) return;
+
+                        const categoryRaw = row["หมวดงบประมาณ"] || row["หมวด"] || row["category"];
+                        const ownerRaw = row["ผู้รับผิดชอบ"] || row["ผู้รับผิดชอบโครงการ"] || row["owner"] || "-";
+                        const budgetRaw = row["งบที่ได้รับจัดสรร"] || row["งบจัดสรร"] || row["allocatedBudget"] || 0;
+                        const allocatedRaw = row["โอนแล้ว"] || row["โอนแล้ว (100%)"] || row["งบที่ได้รับโอน"] || row["งบที่ได้รับโอน (100%)"] || row["allocated"] || 0;
+                        const statusRaw = row["สถานะการปฏิบัติงาน"] || row["สถานะ"] || row["status"] || "กำลังดำเนินการ";
+                        const disbursedRaw = row["เบิกจ่าย"] || row["ยอดเบิกจ่ายสะสม"] || row["disbursed"] || 0;
+                        const r301Raw = row["สงป.301"] || row["report301"];
+                        const r302Raw = row["สงป.302"] || row["report302"];
+
+                        importedProjects.push({
+                            uid: `${appData.currentYear}-xls-${Date.now()}-${index}`,
+                            category: normalizeCategory(categoryRaw),
+                            name: String(name).trim(),
+                            owner: String(ownerRaw).trim(),
+                            allocatedBudget: parseExcelNumber(budgetRaw),
+                            allocated: parseExcelNumber(allocatedRaw),
+                            status: normalizeStatus(statusRaw),
+                            disbursed: parseExcelNumber(disbursedRaw),
+                            report301: parseExcelBoolean(r301Raw),
+                            report302: parseExcelBoolean(r302Raw)
+                        });
+                    });
+
+                    if (importedProjects.length === 0) {
+                        showToast("ไม่พบรายการโครงการที่ถูกต้อง กรุณาตรวจสอบหัวตารางในไฟล์ Excel", true);
+                        return;
+                    }
+
+                    if (mode === 'replace') {
+                        appData.years[appData.currentYear].projects = importedProjects;
+                    } else {
+                        appData.years[appData.currentYear].projects.push(...importedProjects);
+                    }
+
+                    saveDatabase(true, `นำเข้าข้อมูลจาก Excel จำนวน ${importedProjects.length} โครงการเรียบร้อยแล้ว`);
+                    closeExcelImportModal();
+                    updateDashboard();
+                } catch (err) {
+                    console.error(err);
+                    showToast("เกิดข้อผิดพลาดในการอ่านไฟล์ Excel", true);
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function exportExcel() {
+            const yearKey = appData.currentYear;
+            const projects = appData.years[yearKey].projects;
+            if (projects.length === 0) {
+                showToast("ไม่มีข้อมูลโครงการสำหรับส่งออก", true);
+                return;
+            }
+
+            const exportRows = projects.map((p, idx) => {
+                const budg = Number(p.allocatedBudget) || 0;
+                const alloc = Number(p.allocated) || 0;
+                const disb = Number(p.disbursed) || 0;
+                const rem = Math.max(0, alloc - disb);
+                const pct = alloc > 0 ? Number(((disb / alloc) * 100).toFixed(2)) : 0;
+                return {
+                    "ลำดับ": idx + 1,
+                    "หมวดงบประมาณ": p.category,
+                    "ชื่อโครงการ": p.name,
+                    "ผู้รับผิดชอบ": p.owner,
+                    "งบที่ได้รับจัดสรร": budg,
+                    "โอนแล้ว": alloc,
+                    "สถานะการปฏิบัติงาน": p.status,
+                    "เบิกจ่าย": disb,
+                    "คงเหลือ": rem,
+                    "ใช้ไปร้อยละ": pct,
+                    "สงป.301": p.report301 ? "ส่งแล้ว" : "-",
+                    "สงป.302": p.report302 ? "ส่งแล้ว" : "-"
+                };
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(exportRows);
+            ws['!cols'] = [{wch:8}, {wch:24}, {wch:45}, {wch:26}, {wch:18}, {wch:16}, {wch:18}, {wch:15}, {wch:15}, {wch:14}, {wch:10}, {wch:10}];
+            XLSX.utils.book_append_sheet(wb, ws, `ปีงบประมาณ_${yearKey}`);
+            XLSX.writeFile(wb, `รายงานโครงการ_ศธจ_ฉะเชิงเทรา_ปี_${yearKey}.xlsx`);
+            showToast(`ส่งออกไฟล์ Excel ปี ${yearKey} เรียบร้อยแล้ว`);
+        }
+
+        // ==========================================
+        // GOOGLE SHEET INTEGRATION
+        // ==========================================
+        function openGoogleSheetModal() {
+            const savedUrl = localStorage.getItem(GS_URL_KEY) || "";
+            document.getElementById('gsWebAppUrlInput').value = savedUrl;
+            applyAdminPermissionsUI();
+            document.getElementById('googleSheetModal').classList.remove('hidden');
+        }
+
+        function closeGoogleSheetModal() {
+            document.getElementById('googleSheetModal').classList.add('hidden');
+        }
+
+        function saveGoogleSheetUrl() {
+            if (!requireAdmin()) return;
+            const url = document.getElementById('gsWebAppUrlInput').value.trim();
+            if (url) {
+                localStorage.setItem(GS_URL_KEY, url);
+                showToast("บันทึก Google Apps Script URL เรียบร้อยแล้ว");
+            } else {
+                localStorage.removeItem(GS_URL_KEY);
+                showToast("ล้างค่า URL เรียบร้อยแล้ว");
+            }
+            updateDashboard();
+        }
+
+        function copyAppsScriptCode() {
+            const textarea = document.getElementById('appsScriptSnippet');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast("คัดลอกโค้ด Google Apps Script เรียบร้อยแล้ว");
+        }
+
+        async function pullFromGoogleSheet() {
+            const url = document.getElementById('gsWebAppUrlInput').value.trim() || localStorage.getItem(GS_URL_KEY);
+            if (!url) {
+                showToast("กรุณากรอก Google Apps Script Web App URL ก่อน", true);
+                return;
+            }
+            localStorage.setItem(GS_URL_KEY, url);
+
+            const btn = document.getElementById('gsPullBtn');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-blue-600"></i> <span>กำลังดึงข้อมูล...</span>`;
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data.status === "empty") {
+                    showToast("ยังไม่มีข้อมูลใน Google Sheet กรุณากดส่งข้อมูลขึ้นก่อน", true);
+                } else if (data && data.years && data.currentYear) {
+                    appData = data;
+                    saveDatabase(true, "ดึงข้อมูลล่าสุดจาก Google Sheet เรียบร้อยแล้ว");
+                    closeGoogleSheetModal();
+                    updateDashboard();
+                } else {
+                    showToast("รูปแบบข้อมูลจาก Google Sheet ไม่ถูกต้อง", true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("ไม่สามารถเชื่อมต่อ Google Sheet ได้ กรุณาตรวจสอบสิทธิ์ Web App (Anyone)", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        async function pushToGoogleSheet() {
+            if (!requireAdmin()) return;
+            const url = document.getElementById('gsWebAppUrlInput').value.trim() || localStorage.getItem(GS_URL_KEY);
+            if (!url) {
+                showToast("กรุณากรอก Google Apps Script Web App URL ก่อน", true);
+                return;
+            }
+            localStorage.setItem(GS_URL_KEY, url);
+
+            const btn = document.getElementById('gsPushBtn');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-emerald-600"></i> <span>กำลังส่งข้อมูล...</span>`;
+
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(appData)
+                });
+                showToast("ส่งข้อมูลขึ้น Google Sheet เรียบร้อยแล้ว");
+                updateDashboard();
+            } catch (err) {
+                console.error(err);
+                showToast("เกิดข้อผิดพลาดในการส่งข้อมูลขึ้น Google Sheet", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // ==========================================
+        // DELETE, RESET & BACKUP JSON
+        // ==========================================
+        let pendingConfirmAction = null;
+
+        function confirmDeleteProject(uid) {
+            if (!requireAdmin()) return;
+            const project = appData.years[appData.currentYear].projects.find(p => p.uid === uid);
+            if (!project) return;
+            document.getElementById('confirmTitle').textContent = "ยืนยันการลบโครงการ";
+            document.getElementById('confirmMessage').textContent = `ต้องการลบโครงการ "${project.name}" ออกจากระบบใช่หรือไม่?`;
+            pendingConfirmAction = () => {
+                appData.years[appData.currentYear].projects = appData.years[appData.currentYear].projects.filter(p => p.uid !== uid);
+                saveDatabase(true, "ลบโครงการเรียบร้อยแล้ว");
+                updateDashboard();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function openResetConfirmModal() {
+            if (!requireAdmin()) return;
+            document.getElementById('confirmTitle').textContent = "คืนค่าข้อมูลเริ่มต้น";
+            document.getElementById('confirmMessage').textContent = "ต้องการล้างข้อมูลที่แก้ไขทั้งหมด และคืนค่าข้อมูลเริ่มต้นปีงบประมาณ พ.ศ. 2569 และ 2570 ใช่หรือไม่?";
+            pendingConfirmAction = () => {
+                appData = getDefaultDatabase();
+                saveDatabase(true, "คืนค่าข้อมูลเริ่มต้นเรียบร้อยแล้ว");
+                resetFilters();
+                updateDashboard();
+            };
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            pendingConfirmAction = null;
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            if (pendingConfirmAction) pendingConfirmAction();
+            closeConfirmModal();
+        });
+
+        function exportJSON() {
+            if (!requireAdmin()) return;
+            const dataStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `รายงานโครงการ_ศธจ_ฉะเชิงเทรา_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("สำรองไฟล์ข้อมูล (JSON) เรียบร้อยแล้ว");
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('statusFilter').value = 'all';
+            document.getElementById('reportFilter').value = 'all';
+            renderTable();
+        }
+
+        // Event Listeners
+        document.getElementById('searchInput').addEventListener('input', renderTable);
+        document.getElementById('categoryFilter').addEventListener('change', renderTable);
+        document.getElementById('statusFilter').addEventListener('change', renderTable);
+        document.getElementById('reportFilter').addEventListener('change', renderTable);
+
+        // Initial Render
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
